@@ -42,7 +42,7 @@ class Aseprite < Formula
     args = %W[
       -G Ninja
       -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      -DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arm? ? "arm64" : "x86_64"}
+      -DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arch}
       -DLAF_BACKEND=skia
       -DSKIA_DIR=#{skia_dir}
       -DSKIA_LIBRARY_DIR=#{skia_lib_dir}
