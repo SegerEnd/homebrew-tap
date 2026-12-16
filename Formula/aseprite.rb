@@ -1,8 +1,8 @@
 class Aseprite < Formula
   desc "Animated sprite editor and pixel art tool"
   homepage "https://www.aseprite.org/"
-  url "https://github.com/aseprite/aseprite/releases/download/v1.3.18.6/Aseprite-v1.3.18.6-Source.zip"
-  sha256 "fa9dd07a0c2a5ec91a4166333296bbb9e5c237933b59875d0cfee849d2358306"
+  url "https://github.com/aseprite/aseprite/releases/download/v1.3.18.7/Aseprite-v1.3.18.7-Source.zip"
+  sha256 "51942914c0d714a840e9e4c69a88e5455b83c15c32005f811263773fda620618"
   # Aseprite ships under a custom EULA (not an OSI license).
   # Compiling for personal use is permitted; redistributing the binary is not.
   license :cannot_represent
@@ -42,7 +42,7 @@ class Aseprite < Formula
     args = %W[
       -G Ninja
       -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      -DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arm? ? "arm64" : "x86_64"}
+      -DCMAKE_OSX_ARCHITECTURES=#{Hardware::CPU.arch}
       -DLAF_BACKEND=skia
       -DSKIA_DIR=#{skia_dir}
       -DSKIA_LIBRARY_DIR=#{skia_lib_dir}
